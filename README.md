@@ -1,37 +1,53 @@
-# Spelling Bee Buddy — Chrome Extension
+# Spelling Bee Buddy — Chrome extension (Manifest V3)
 
-Free Chrome companion for the [NYT Spelling Bee](https://www.nytimes.com/puzzles/spelling-bee). Live hints, two-letter lists, definition clues, and progress tracking — powered by **[Spelling Bee Hub](https://sbeehub.com)**.
+Companion for the [NYT Spelling Bee](https://www.nytimes.com/puzzles/spelling-bee). Sidebar hints, two-letter lists, definition-style clues, and progress — data from **[Spelling Bee Hub](https://sbeehub.com/)**.
 
-## Links
+Not affiliated with the New York Times.
 
-- **Website:** [https://sbeehub.com](https://sbeehub.com)
-- **Extension page:** [https://sbeehub.com/spelling-bee-buddy/](https://sbeehub.com/spelling-bee-buddy/)
-- **Today’s answers & hints:** [https://sbeehub.com/spelling-bee-answers/](https://sbeehub.com/spelling-bee-answers/)
-- **Spelling Bee hints:** [https://sbeehub.com/spelling-bee-hints/](https://sbeehub.com/spelling-bee-hints/)
-- **Chrome Web Store:** [Install Spelling Bee Buddy](https://chromewebstore.google.com/detail/mgjnofcbfmommbpglfapdbgdffgkofnk)
+## Install
 
-## Features
+- **Chrome Web Store:** [Spelling Bee Buddy](https://chromewebstore.google.com/detail/mgjnofcbfmommbpglfapdbgdffgkofnk)
+- **Product page:** [https://sbeehub.com/spelling-bee-buddy/](https://sbeehub.com/spelling-bee-buddy/)
 
-- Sidebar on the official NYT Spelling Bee page
-- Word grid and two-letter list hints from [sbeehub.com](https://sbeehub.com)
-- Definition-style hints without spoiling full answers
-- Found-word progress synced to today’s puzzle data
+Pin the extension, then open the official NYT hive. The helper only injects on that puzzle URL.
 
-## Install from source
+## Spelling Bee Hub
 
-1. Clone this repo
-2. Open Chrome → `chrome://extensions`
-3. Enable **Developer mode**
-4. Click **Load unpacked** and select this folder
+Use the website when you want the full board, not only the sidebar:
+
+| Tool | URL |
+| --- | --- |
+| Spelling Bee Hub | [https://sbeehub.com/](https://sbeehub.com/) |
+| Today’s answers | [https://sbeehub.com/spelling-bee-answers/](https://sbeehub.com/spelling-bee-answers/) |
+| Hints (spoiler-light) | [https://sbeehub.com/spelling-bee-hints/](https://sbeehub.com/spelling-bee-hints/) |
+| Extension landing | [https://sbeehub.com/spelling-bee-buddy/](https://sbeehub.com/spelling-bee-buddy/) |
+| Privacy | [https://sbeehub.com/privacy/](https://sbeehub.com/privacy/) |
+| NYT hints guide | [https://sbeehub.com/blog/spelling-bee-nyt-hints-and-free-help/](https://sbeehub.com/blog/spelling-bee-nyt-hints-and-free-help/) |
+
+**[sbeehub.com](https://sbeehub.com/)** is unofficial fan help: live tools that follow today’s letters.
+
+## Manifest V3
+
+Service worker background, `chrome.action` icons, content script at `document_idle`. Host access is limited to `https://sbeehub.com/*` for puzzle JSON.
+
+## Permissions
+
+| Permission | Why |
+| --- | --- |
+| `storage` | Remember helper UI state |
+| Host `https://sbeehub.com/*` | Fetch today’s hint payload (`/data/today.json`) |
+
+The content script matches `*://www.nytimes.com/puzzles/spelling-bee*` only.
+
+## Load unpacked
+
+1. Clone this repository
+2. `chrome://extensions` → Developer mode → **Load unpacked**
 
 ## Privacy
 
-The extension only runs on the NYT Spelling Bee page and fetches puzzle hint data from [https://sbeehub.com](https://sbeehub.com). See the [privacy policy](https://sbeehub.com/privacy/) on Spelling Bee Hub.
-
-## About Spelling Bee Hub
-
-[Spelling Bee Hub](https://sbeehub.com) is a free daily resource for NYT Spelling Bee players — answers, hints, pangrams, strategies, and tools. Visit **[sbeehub.com](https://sbeehub.com)** for today’s puzzle help.
+Hint data is requested from [https://sbeehub.com](https://sbeehub.com/). Policy: [https://sbeehub.com/privacy/](https://sbeehub.com/privacy/).
 
 ## License
 
-Source available for personal use. Puzzle content and branding belong to their respective owners. Not affiliated with The New York Times.
+Source for personal use. Puzzle content belongs to its owners.
